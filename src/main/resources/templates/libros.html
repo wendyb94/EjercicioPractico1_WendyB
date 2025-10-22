@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Libros</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}" />
+</head>
+<body>
+    <div th:replace="~{base :: header}"></div>
+    <div th:replace="~{base :: navbar}"></div>
+
+    <main>
+        <h2>Listado de Libros</h2>
+        <a th:href="@{/libros/nuevo}">Agregar nuevo libro</a>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Disponible</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="libro : ${libros}">
+                    <td th:text="${libro.titulo}"></td>
+                    <td th:text="${libro.autor}"></td>
+                    <td th:text="${libro.disponible} ? 'Sí' : 'No'"></td>
+                    <td th:text="${libro.precio}"></td>
+                    <td>
+                        <a th:href="@{'/libros/editar/' + ${libro.id}}">Editar</a> |
+                        <a th:href="@{'/libros/eliminar/' + ${libro.id}}">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <div th:replace="~{base :: footer}"></div>
+</body>
+</html>

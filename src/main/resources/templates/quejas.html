@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quejas y Sugerencias</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}" />
+</head>
+<body>
+    <div th:replace="~{base :: header}"></div>
+    <div th:replace="~{base :: navbar}"></div>
+
+    <main>
+        <h2>Quejas y Sugerencias</h2>
+        <p>Podés enviar tus comentarios usando el formulario.</p>
+
+        <form th:action="@{/quejas/enviar}" th:object="${queja}" method="post">
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombreCliente}" required /><br/>
+
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" required /><br/>
+
+            <label>Teléfono:</label>
+            <input type="text" th:field="*{telefono}" /><br/>
+
+            <select th:field="*{tipo}" required>
+            <option value="QUEJA">Queja</option>
+            <option value="SUGERENCIA">Sugerencia</option>
+            <option value="CONSULTA">Consulta</option>
+            <option value="" disabled selected>Seleccionar tipo</option>
+            </select><br/>
+
+            <label>Asunto:</label>
+            <input type="text" th:field="*{asunto}" /><br/>
+
+            <label>Mensaje:</label>
+            <textarea th:field="*{mensaje}" required></textarea><br/>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <div th:replace="~{base :: footer}"></div>
+</body>
+</html>

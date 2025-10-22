@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}" />
+</head>
+<body>
+    <div th:replace="~{base :: header}"></div>
+    <div th:replace="~{base :: navbar}"></div>
+
+    <main>
+        <h2>Bienvenido a la Biblioteca Virtual</h2>
+        <p>Explora nuestros libros y categorías. Envía tus sugerencias o quejas si lo deseas.</p>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dN77KvbY9EI" frameborder="0" allowfullscreen></iframe>
+    </main>
+
+    <div th:replace="~{base :: footer}"></div>
+</body>
+</html>
